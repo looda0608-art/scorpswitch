@@ -171,6 +171,7 @@
   }
   select:focus,input.plain:focus{outline:2px solid var(--teal);outline-offset:1px}
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media (max-width:420px){ .seg{grid-template-columns:1fr} }
   .seg button{
     font:inherit;font-weight:650;padding:10px 8px;border-radius:10px;cursor:pointer;
     border:1.5px solid var(--line);background:var(--surface2);color:var(--muted);min-height:44px;
@@ -297,7 +298,7 @@
       <div class="field">
         <label class="lbl" for="salaryNum">Reasonable salary (S-Corp W-2)</label>
         <div class="moneyrow">
-          <input type="range" id="salaryRange" min="0" max="300000" step="1000" value="54000" aria-label="Reasonable salary slider" />
+          <input type="range" id="salaryRange" min="0" max="300000" step="100" value="54000" aria-label="Reasonable salary slider" />
           <div class="moneybox"><span>$</span><input type="number" id="salaryNum" value="54000" min="0" max="1000000" step="1000" inputmode="numeric" aria-label="Reasonable salary in dollars" /></div>
         </div>
         <p class="hint" id="salaryHint"></p>
@@ -657,25 +658,26 @@
   function drawChart(res){
     var box = $("chart");
     var W = Math.max(300, box.clientWidth || 640), H = 196;
-    var labelW = 92, totalW = 86, barX = labelW, barW = Math.max(80, W - labelW - totalW);
+    var narrow = W < 440;
+    var labelW = narrow ? 54 : 92, totalW = narrow ? 76 : 86, barX = labelW, barW = Math.max(80, W - labelW - totalW);
     var max = Math.max(res.llc.total, res.scorp.total, 1);
     var rows = [{ name: "LLC", d: res.llc }, { name: "S-Corp", d: res.scorp }];
     var segs = [["payroll","var(--seg-payroll)"],["fed","var(--seg-fed)"],["state","var(--seg-state)"],["compliance","var(--seg-comp)"]];
     var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Bar chart: LLC total ' + fmt(res.llc.total) + ' versus S-Corp total ' + fmt(res.scorp.total) + '">';
     rows.forEach(function(row, i){
       var y = 18 + i * 92, h = 46, x = barX;
-      svg += '<text x="' + (labelW - 10) + '" y="' + (y + h / 2 + 5) + '" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">' + row.name + '</text>';
+      svg += '<text x="' + (labelW - 8) + '" y="' + (y + h / 2 + 5) + '" text-anchor="end" font-size="' + (narrow ? 13 : 15) + '" font-weight="700" fill="var(--ink)">' + row.name + '</text>';
       svg += '<rect x="' + barX + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="8" fill="var(--track)"/>';
       segs.forEach(function(seg){
         var v = row.d[seg[0]];
         if (v <= 0) return;
         var w = barW * v / max;
         svg += '<rect x="' + x + '" y="' + y + '" width="' + Math.max(w, 0) + '" height="' + h + '" fill="' + seg[1] + '"><title>' + seg[0] + ': ' + fmt(v) + '</title></rect>';
-        if (w > 58) svg += '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">' + fmt(v) + '</text>';
+        if (w > 52) svg += '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 5) + '" text-anchor="middle" font-size="' + (narrow ? 11 : 13) + '" font-weight="700" fill="#ffffff">' + fmt(v) + '</text>';
         x += w;
       });
-      svg += '<text x="' + (barX + barW + 8) + '" y="' + (y + h / 2 + 1) + '" font-size="15" font-weight="800" fill="var(--ink)">' + fmt(row.d.total) + '</text>';
-      svg += '<text x="' + (barX + barW + 8) + '" y="' + (y + h / 2 + 18) + '" font-size="11" fill="var(--muted)">per year</text>';
+      svg += '<text x="' + (barX + barW + 6) + '" y="' + (y + h / 2 + 1) + '" font-size="' + (narrow ? 13 : 15) + '" font-weight="800" fill="var(--ink)">' + fmt(row.d.total) + '</text>';
+      svg += '<text x="' + (barX + barW + 6) + '" y="' + (y + h / 2 + 17) + '" font-size="11" fill="var(--muted)">per year</text>';
     });
     svg += '</svg>';
     box.innerHTML = svg;
@@ -707,9 +709,10 @@
     svg += '<line x1="' + padL + '" y1="' + y(0).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y(0).toFixed(1) + '" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 4"/>';
     svg += '<text x="' + (padL - 8) + '" y="' + (y(0) + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="var(--muted)">$0</text>';
 
-    /* y labels at the extremes */
-    svg += '<text x="' + (padL - 8) + '" y="' + (y(hi) + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + fmtK(hi) + '</text>';
-    svg += '<text x="' + (padL - 8) + '" y="' + (y(lo) - 2).toFixed(1) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + fmtK(lo) + '</text>';
+    /* y labels at the extremes, skipped when they would sit on the zero line */
+    var y0 = y(0);
+    if (Math.abs(y(hi) - y0) > 16) svg += '<text x="' + (padL - 8) + '" y="' + (y(hi) + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + fmtK(hi) + '</text>';
+    if (Math.abs(y(lo) - y0) > 16) svg += '<text x="' + (padL - 8) + '" y="' + (y(lo) - 2).toFixed(1) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + fmtK(lo) + '</text>';
 
     /* x labels */
     [40000, 120000, 200000, 280000, 360000].forEach(function(v){
