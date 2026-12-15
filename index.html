@@ -173,7 +173,7 @@
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   @media (max-width:420px){ .seg{grid-template-columns:1fr} }
   .seg button{
-    font:inherit;font-weight:650;padding:10px 8px;border-radius:10px;cursor:pointer;
+    font:inherit;font-weight:650;font-size:.94rem;padding:10px 6px;border-radius:10px;cursor:pointer;
     border:1.5px solid var(--line);background:var(--surface2);color:var(--muted);min-height:44px;
   }
   .seg button[aria-pressed="true"]{background:var(--navy2);border-color:var(--navy2);color:#fff}
@@ -780,7 +780,7 @@
     if (savings >= 0){
       amt.textContent = fmt(savings) + " / yr saved";
       txt.textContent = verdict === "Switch"
-        ? "At " + fmt(profit) + " of profit with a " + fmt(salary) + " salary, electing S-Corp status saves about " + fmt(savings) +
+        ? "At " + fmt(profit) + " of profit with a salary of " + fmt(salary) + ", electing S-Corp status saves about " + fmt(savings) +
           " a year after payroll tax, income tax, the smaller QBI deduction and " + fmt(compliance) + " of compliance cost. Break-even profit at this salary ratio is roughly " + beText + "."
         : "You are right at the line: the S-Corp saves only about " + fmt(savings) +
           " a year at this profit — inside the margin of error of these estimates. Break-even profit at this salary ratio is roughly " + beText +
