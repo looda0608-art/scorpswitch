@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://looda0608-art.github.io/scorpswitch/sitemap.xml
+Sitemap: https://loodatools.com/scorpswitch/sitemap.xml

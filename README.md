@@ -1,6 +1,6 @@
 # SCorpSwitch
 
-**Live:** https://looda0608-art.github.io/scorpswitch/
+**Live:** https://loodatools.com/scorpswitch/
 
 A single-page 2026 calculator that answers one question: does electing S-Corp status
 save an owner money compared with staying an LLC taxed as a sole proprietor?

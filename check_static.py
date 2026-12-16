@@ -34,7 +34,7 @@ title = re.search(r"<title>(.*?)</title>", html).group(1)
 check(f"title length {len(title)}", 30 <= len(title) <= 65, title)
 desc = re.search(r'<meta name="description" content="(.*?)"', html).group(1)
 check(f"description length {len(desc)}", 90 <= len(desc) <= 185, str(len(desc)))
-check("canonical", 'rel="canonical" href="https://looda0608-art.github.io/scorpswitch/"' in head)
+check("canonical", 'rel="canonical" href="https://loodatools.com/scorpswitch/"' in head)
 check("robots index,follow", 'name="robots" content="index,follow' in head)
 for prop in ("og:type", "og:title", "og:description", "og:url", "og:site_name", "twitter:card"):
     check(f"{prop} present", f'property="{prop}"' in head or f'name="{prop}"' in head)
@@ -66,7 +66,7 @@ ld = json.loads(blocks[0])
 types = [n.get("@type") for n in ld["@graph"]]
 check("JSON-LD graph types", types == ["WebApplication", "BreadcrumbList", "FAQPage"], str(types))
 app = ld["@graph"][0]
-check("JSON-LD url = canonical", app["url"] == "https://looda0608-art.github.io/scorpswitch/")
+check("JSON-LD url = canonical", app["url"] == "https://loodatools.com/scorpswitch/")
 check("JSON-LD free offer", app["offers"]["price"] == "0")
 faq_ld = ld["@graph"][2]["mainEntity"]
 details = re.findall(r"<summary>(.*?)</summary>", html, re.S)
@@ -96,8 +96,8 @@ check("sources section", html.count('rel="noopener"') >= 5)
 check("2026 figures in copy", "184,500" in html and "201,750" in html and "16,100" in html)
 
 # ---- Pages furniture
-for name, must in (("robots.txt", "Sitemap: https://looda0608-art.github.io/scorpswitch/sitemap.xml"),
-                   ("sitemap.xml", "<loc>https://looda0608-art.github.io/scorpswitch/</loc>"),
+for name, must in (("robots.txt", "Sitemap: https://loodatools.com/scorpswitch/sitemap.xml"),
+                   ("sitemap.xml", "<loc>https://loodatools.com/scorpswitch/</loc>"),
                    ("404.html", "SCorpSwitch"),
                    (".nojekyll", None)):
     path = os.path.join(HERE, name)
