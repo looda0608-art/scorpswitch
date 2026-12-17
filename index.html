@@ -245,6 +245,38 @@
   @media (prefers-reduced-motion: reduce){ *{transition:none!important;scroll-behavior:auto!important} }
   @media print{ .btn,.topbar nav{display:none} body{background:#fff} .card,.verdict{box-shadow:none} body{padding-bottom:0} }
 </style>
+<style id="dens-css">
+.dens-answer{max-width:1080px;margin:18px auto 0;padding:14px 18px;border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.08);line-height:1.6;font-size:15.5px}
+.dens-answer p{margin:0 0 8px}
+.dens-answer p:last-child{margin-bottom:0}
+.dens-answer .dens-no{font-size:14.2px;opacity:.92}
+.dens-block{max-width:1080px;margin:26px auto 0;padding:20px 22px;box-sizing:border-box;border:1px solid rgba(127,127,127,.35);border-radius:16px;background:rgba(127,127,127,.06)}
+.dens-block h2{margin:0 0 10px;font-size:22px;line-height:1.3}
+.dens-block h3{margin:18px 0 6px;font-size:16.5px}
+.dens-block p,.dens-block li{font-size:14.8px;line-height:1.62}
+.dens-block ul{padding-left:20px;margin:6px 0 10px}
+.dens-block a{text-decoration:underline;text-underline-offset:2px}
+.dens-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px}
+.dens-tbl{width:100%;border-collapse:collapse;font-size:13.8px;line-height:1.45;min-width:560px}
+.dens-tbl th,.dens-tbl td{border:1px solid rgba(127,127,127,.35);padding:7px 9px;text-align:left;vertical-align:top}
+.dens-tbl thead th{background:rgba(127,127,127,.14);font-weight:700;white-space:nowrap}
+.dens-tbl tr:nth-child(even) td{background:rgba(127,127,127,.04)}
+.dens-note{font-size:12.6px;opacity:.72;margin:4px 0 0}
+.dens-src{font-size:13.6px;line-height:1.7;margin:10px 0 0}
+.dens-src a{text-decoration:underline;text-underline-offset:2px}
+.dens-assume{max-width:1080px;margin:26px auto 0;padding:16px 20px;box-sizing:border-box;border:1px dashed rgba(127,127,127,.55);border-radius:14px;background:rgba(127,127,127,.05);font-size:13.8px;line-height:1.6}
+.dens-assume h2{font-size:16px;margin:0 0 6px}
+.dens-assume ul{margin:4px 0 0;padding-left:20px}
+.dens-assume li{margin:0 0 3px}
+.dens-more{max-width:1080px;margin:26px auto 0;padding:0 0 4px;font-size:14.8px;line-height:1.7}
+.dens-more h2{font-size:18px;margin:0 0 6px}
+.dens-more a{text-decoration:underline;text-underline-offset:2px}
+.ad-slot{margin:26px auto;clear:both;text-align:center;max-width:1080px}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:600px){.ad-slot:not([hidden]){min-height:250px}}
+@media(max-width:560px){.dens-block{padding:16px 14px}.dens-answer{padding:12px 14px}}
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
@@ -282,6 +314,12 @@
     <li>QBI fades from <b>$201,750</b> / <b>$403,500</b></li>
     <li>Standard deduction <b>$16,100</b> / <b>$32,200</b></li>
   </ul>
+
+<section class="dens-answer" aria-label="Short answer">
+  <p><strong>Short answer.</strong> An S-corp election trades <strong>15.3% self-employment tax</strong> on the distribution slice for a payroll and filing bill. As a sole proprietor you pay SE tax on 92.35% of profit (12.4% Social Security up to the <strong>$184,500</strong> 2026 wage base + 2.9% Medicare). As an S-corp only your W-2 salary pays FICA &mdash; but the salary must be <strong>reasonable compensation</strong>, you owe payroll, Form 1120-S and state filings (typically $1,500&ndash;$3,000 a year for a solo owner), and the salary is no longer <strong>QBI</strong> (&sect;199A). With a 45% salary ratio, $2,000 of compliance cost and a 5% state rate the tool&rsquo;s break-even is about <strong>$25,700</strong> of profit (about $38,600 at $3,000 of compliance). Above the &sect;199A threshold ($201,750 single / $403,500 joint) a no-employee sole proprietor faces a $0 W-2 wage limit, while an S-corp salary creates W-2 wage capacity. Elect with Form 2553 by March 15 of the year.</p>
+  <p class="dens-no"><strong>Don&rsquo;t use this calculator if</strong> you have employees, other household income or large retirement / health-insurance numbers to model, or you need entity-level state taxes (California&rsquo;s $800 minimum franchise tax, for example) or the &sect;199A wage/UBIA alternative modeled &mdash; this is a one-owner federal estimate.</p>
+</section>
+<div class="ad-slot" data-ad-slot="top" hidden></div>
 
   <noscript><div>This calculator needs JavaScript. The figures behind it are listed in “Method &amp; sources” below.</div></noscript>
 
@@ -398,7 +436,10 @@
     </div>
   </div>
 
-  <section class="card" id="method" style="margin-top:18px">
+  <div class="ad-slot" data-ad-slot="result" hidden></div>
+
+
+<section class="card" id="method" style="margin-top:18px">
     <h2>How this is calculated (2026 figures)</h2>
     <ul class="assump">
       <li><strong>Self-employment tax (LLC):</strong> 15.3% — 12.4% Social Security plus 2.9% Medicare — on 92.35% of net profit. Social Security applies only up to the 2026 wage base of <strong>$184,500</strong>. The 0.9% Additional Medicare Tax applies above $200,000 (single) / $250,000 (joint). Half of SE tax, excluding the additional 0.9%, is deducted from income before income tax.</li>
@@ -418,7 +459,40 @@
     </ul>
   </section>
 
-  <section class="card" id="faq" style="margin-top:18px" aria-label="Frequently asked questions">
+  <section class="dens-block" id="traps" aria-labelledby="trapsTitle">
+  <h2 id="trapsTitle">Two traps: the token salary and the QBI haircut</h2>
+  <h3>1 &middot; A token salary is an audit trigger</h3>
+  <p>Profit $120,000, salary set at $20,000: the $100,000 distribution saves about <strong>$16,955</strong> of SE tax
+  against <strong>$3,672</strong> of payroll tax (15.3% on the salary). But the IRS requires reasonable compensation for
+  the work actually done. Reclassify $40,000 of distributions as wages and 15.3% &times; $40,000 = <strong>$6,120</strong> of
+  payroll tax comes back, plus penalties and interest. The 40&ndash;50% benchmark is a starting point, not an IRS safe harbor.</p>
+  <h3>2 &middot; Every salary dollar also shrinks the 20% QBI deduction</h3>
+  <p>Salary is not QBI, so moving profit into salary cuts the &sect;199A deduction by up to 20&cent; per dollar. In the 24%
+  bracket that is about 4.8&cent; of extra income tax per salary dollar &mdash; part of the payroll tax saved disappears.
+  Above the 2026 threshold ($201,750 single / $403,500 joint, phase-in to $276,750 / $553,500) the trade flips for some
+  owners: a no-employee sole proprietor hits a $0 W-2 wage limit and loses the whole deduction, while an S-corp salary
+  creates the wages that support it.</p>
+  <h3>LLC (sole proprietor) vs S-corp at a glance &mdash; 2026</h3>
+  <div class="dens-scroll">
+  <table class="dens-tbl">
+    <thead><tr><th></th><th>LLC / sole proprietor</th><th>S-corp (Form 2553)</th></tr></thead>
+    <tbody>
+      <tr><td>Payroll tax base</td><td>92.35% of net profit (Schedule SE)</td><td>W-2 salary only</td></tr>
+      <tr><td>2026 Social Security wage cap</td><td>$184,500</td><td>$184,500</td></tr>
+      <tr><td>&sect;199A QBI deduction</td><td>Profit (less half SE tax) is QBI; W-2 wage limit is $0 with no employees</td><td>Salary is not QBI; salary creates W-2 wage capacity</td></tr>
+      <tr><td>Extra filings</td><td>Schedule C, Schedule SE</td><td>Payroll (941, W-2/W-3), Form 1120-S, K-1</td></tr>
+      <tr><td>Typical annual cost</td><td>$0</td><td>$1,500&ndash;$3,000 solo + state fees</td></tr>
+      <tr><td>Election deadline</td><td>&mdash;</td><td>Form 2553 by March 15 of the year (or 2 months 15 days after formation)</td></tr>
+      <tr><td>Best when</td><td>Modest profit, simplicity</td><td>Profit above break-even and a defensible reasonable salary</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="dens-note">Self-employment tax = 12.4% Social Security + 2.9% Medicare on 92.35% of profit; Additional Medicare 0.9% above $200,000 single / $250,000 joint. S-corp payroll = 15.3% combined employer and employee FICA on salary.</p>
+  <p>Compare the other 2026 thresholds in <a href="https://loodatools.com/qbi-bonus-depreciation/">QBI &times; bonus
+  depreciation</a> and <a href="https://loodatools.com/cliffmap/">CliffMap</a>.</p>
+</section>
+
+<section class="card" id="faq" style="margin-top:18px" aria-label="Frequently asked questions">
     <h2>Frequently asked questions</h2>
     <details>
       <summary>How much profit do I need before an S-Corp makes sense?</summary>
@@ -459,6 +533,27 @@
     <p><strong>Disclaimer and limitation of liability.</strong> SCorpSwitch is a free estimating tool provided “as is”, without warranty of any kind, express or implied, including fitness for a particular purpose. The state tax rate is a single flat approximation; the model omits credits, other income, retirement plans, health insurance, employees and local taxes. Tax law and the 2026 inflation-adjusted figures can change after publication. Nothing here is a recommendation to make or skip an S election, and no one at SCorpSwitch is your tax adviser. To the maximum extent permitted by law, SCorpSwitch is not liable for any loss arising from use of this page. Everything is calculated in your browser; nothing you type is sent anywhere.</p>
     <p>Published 15 December 2026 · reviewed against IRS Rev. Proc. 2025-32 and the SSA 2026 fact sheet.</p>
   </div>
+
+<section class="dens-more" aria-labelledby="densMoreTitle">
+  <h2 id="densMoreTitle">More free US tax calculators</h2>
+  <p>
+    <a href="https://loodatools.com/cliffmap/">CliffMap &mdash; every 2026 federal tax cliff</a> &middot;
+    <a href="https://loodatools.com/qbi-bonus-depreciation/">QBI &times; 100% bonus depreciation &mdash; Dec vs Jan</a> &middot;
+    <a href="https://loodatools.com/salt-bunching/">SALT + charitable bunching optimizer</a> &middot;
+    <a href="https://loodatools.com/tax-harvest/">Tax-loss harvesting calculator</a>
+  </p>
+</section>
+
+<div class="dens-assume">
+  <h2>Assumptions &amp; limitations</h2>
+  <ul>
+    <li><strong>Tax year:</strong> 2026 federal figures &mdash; Rev. Proc. 2025-32 brackets and standard deduction ($16,100 single / $32,200 joint); SSA 2026 wage base $184,500.</li>
+    <li><strong>Assumptions:</strong> the business is the household&rsquo;s only income; the standard deduction applies; one flat state rate you enter; one owner, no employees.</li>
+    <li><strong>State tax:</strong> a flat approximation only &mdash; no state brackets, credits or entity-level S-corp taxes (add California&rsquo;s $800 minimum, for example, to the compliance cost).</li>
+    <li>Not modeled: retirement contributions, self-employed health insurance, other household income, credits, local taxes, payroll tax on employees, the &sect;199A wage/UBIA alternative.</li>
+    <li>Estimates for education only &mdash; not tax, legal or accounting advice. Confirm with a CPA or enrolled agent before filing Form 2553.</li>
+  </ul>
+</div>
 
 <!-- ideabox:start -->
 <aside class="idb" aria-label="Request a tool · Report a problem">
