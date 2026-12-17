@@ -49,3 +49,27 @@ No build step. Push to `main` and GitHub Pages serves the folder.
 - Schedule SE, Form 8959, Form 2553 instructions
 
 Estimates for education only — not tax advice.
+
+---
+
+## Live tool & hubs
+
+**https://loodatools.com/scorpswitch/** — free, no sign-up. Every calculation runs in your browser: profit, salary and state figures are never uploaded or stored on a server.
+
+Part of [LoodaTools](https://loodatools.com/) — free, browser-local calculators and file tools. [English hub](https://loodatools.com/en/) · [한국어 허브](https://loodatools.com/) · [About](https://loodatools.com/about.html) · [Privacy](https://loodatools.com/privacy.html)
+
+## Related calculators
+
+| Calculator | Live | What it pairs with |
+|---|---|---|
+| QBI × bonus depreciation | https://loodatools.com/qbi-bonus-depreciation/ | the §199A side of the S-Corp election |
+| W-2 vs 1099 true cost | https://loodatools.com/w2-vs-1099-cost/ | the payroll cost the S-Corp has to pay |
+| Invoice generator + tax reserve | https://loodatools.com/invoice-tax-reserve/ | billing and holding back tax at the owner level |
+| DOL worker classification checker | https://loodatools.com/dol-worker-classification/ | employees versus owners in the same business |
+| CliffMap — every 2026 federal tax cliff | https://loodatools.com/cliffmap/ | where the QBI band and surtaxes land |
+
+## Keywords
+
+**English:** LLC vs S-Corp calculator 2026, S-Corp reasonable salary, self-employment tax vs payroll tax, S-Corp break-even profit, QBI S-Corp deduction, S-Corp compliance cost, elect S-Corp or stay LLC, small business tax calculator, no sign-up tax calculator
+
+**한국어:** LLC S-Corp 비교 계산기, 법인 전환 손익분기, 합리적 급여, 자영업세 절감, S-Corp 세금 계산, 소규모사업 세금, 무가입 계산기
