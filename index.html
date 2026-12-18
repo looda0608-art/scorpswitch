@@ -693,6 +693,25 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <li>Estimates for education only &mdash; not tax, legal or accounting advice. Confirm with a CPA or enrolled agent before filing Form 2553.</li>
   </ul>
 </div>
+<!-- looda:basis -->
+<details class="basis">
+  <summary><span>Method, basis date and change log</span><span class="b-sub">Tax year 2026 · basis 2026-12-18</span></summary>
+  <div class="basis-b">
+<p><span class="b-k">What it uses</span>2026 federal figures from IRS Rev. Proc. 2025-32 — rate tables (§4.01), standard deduction $16,100 single / $32,200 joint (§4.14), §199A thresholds $201,750 / $403,500 with the phase-in range (§4.26) — plus the SSA 2026 wage base of $184,500 and the 15.3% self-employment rate on 92.35% of profit. State tax is your own flat rate, not a state return.</p>
+<p><span class="b-k">Core formulas</span>The election only pays when the payroll tax saved on the distribution slice beats the compliance cost and the QBI it gives up.</p>
+<span class="b-f">SE tax (LLC) = (profit × 0.9235) × 15.3%, SS part capped at $184,500
+Payroll tax (S-Corp) = salary × 15.3% (same cap) + FUTA
+QBI base = profit (LLC) vs profit − salary (S-Corp), phased out above $201,750 / $403,500
+Saving = SE tax − payroll tax − compliance − Δ(federal + state income tax)
+Break-even profit = the point where saving flips from negative to positive</span>
+<p><span class="b-k">Worked example</span>With the page defaults — $120,000 profit, 45% salary ratio ($54,000), $2,200 compliance and a 5% state rate — break-even is about $28,300 of profit: payroll/SE tax saved +$8,693, QBI deduction change −$7,151, and after-tax keep $91,108 as an S-Corp versus $86,767 as an LLC.</p>
+<p><span class="b-k">Official sources</span><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener nofollow">IRS Rev. Proc. 2025-32</a> · <a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener nofollow">SSA contribution and benefit base</a> · <a href="https://www.law.cornell.edu/uscode/text/26/199A" target="_blank" rel="noopener nofollow">26 U.S.C. §199A</a> · <a href="https://www.irs.gov/instructions/i2553" target="_blank" rel="noopener nofollow">Form 2553 instructions</a></p>
+<ul class="b-hist"><li><time datetime="2026-12-18">2026-12-18</time>Method and change-log block added; result link (#) copy added</li><li><time datetime="2026-12-17">2026-12-17</time>"About this tool" block added with last-reviewed date</li><li><time datetime="2026-12-16">2026-12-16</time>Calculator published on loodatools.com</li></ul>
+  </div>
+</details>
+<!-- /looda:basis -->
+
+
 
 <!-- eat:start -->
 <aside class="eat" aria-label="About this tool">
@@ -704,7 +723,12 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 
 
 
-  <footer class="site">
+  
+<!-- looda:recent -->
+<div class="lrec" id="looda-recent" data-looda-recent hidden></div>
+<!-- /looda:recent -->
+
+<footer class="site">
     <a href="#calculator">Calculator</a>
     <a href="#method">Method &amp; sources</a>
     <a href="#faq">FAQ</a>
@@ -1162,5 +1186,9 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   syncFromProfit();
 })(typeof window !== "undefined" ? window : this);
 </script>
+<!-- looda:cfg -->
+<script>window.LOODA_PAGE={"key":"scorpswitch","name":"S-Corp 전환 계산기","name_en":"S-Corp election calculator","group":"미국 절세·사업자","share":{"anchor":".stats","result":".stats"}};</script>
+<script src="/assets/looda-ux.js?v=20261218" defer></script>
+<!-- /looda:cfg -->
 </body>
 </html>
