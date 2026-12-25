@@ -94,7 +94,7 @@
         {
           "@type": "Question",
           "name": "What changed for 2026 that affects this comparison?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The Social Security wage base rose to $184,500 for 2026. Rev. Proc. 2025-32 sets the 2026 brackets and the standard deduction at $16,100 single and $32,200 joint. The section 199A deduction was made permanent and its phase-in range widened to $75,000 single and $150,000 joint, so the 2026 thresholds and full phase-out points are $201,750 and $276,750 for single filers and $403,500 and $553,500 for joint filers; a minimum deduction of $400 now applies to taxpayers with at least $1,000 of qualified business income, and taxpayers below $1,000 of QBI get no section 199A deduction at all. The 2026 deductions for tips, overtime pay, car-loan interest and seniors are personal deductions and do not change business profit, so they sit outside this comparison." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The Social Security wage base rose to $184,500 for 2026. Rev. Proc. 2025-32 sets the 2026 brackets and the standard deduction at $16,100 single and $32,200 joint. The section 199A deduction was made permanent and its phase-in range widened to $75,000 single and $150,000 joint, so the 2026 thresholds and full phase-out points are $201,750 and $276,750 for single filers and $403,500 and $553,500 for joint filers; a minimum deduction of $400 now applies to taxpayers with at least $1,000 of qualified business income, and below $1,000 of QBI the ordinary 20% rule still applies, just without that minimum. The 2026 deductions for tips, overtime pay, car-loan interest and seniors are personal deductions and do not change business profit, so they sit outside this comparison." }
         }
       ]
     }
@@ -585,7 +585,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       <li><strong>Self-employment tax (LLC):</strong> 15.3% — 12.4% Social Security plus 2.9% Medicare — on 92.35% of net profit. Social Security applies only up to the 2026 wage base of <strong>$184,500</strong>. The 0.9% Additional Medicare Tax applies above $200,000 (single) / $250,000 (joint). Half of SE tax, excluding the additional 0.9%, is deducted from income before income tax.</li>
       <li><strong>S-Corp payroll tax:</strong> 15.3% combined employer and employee FICA on salary only — 12.4% with the same $184,500 cap and 2.9% Medicare with no cap — plus 0.9% Additional Medicare on salary above the same thresholds. The employer’s half and the compliance cost are deductible to the corporation, so they reduce both the distribution and the shareholder’s QBI. Employer FUTA and state unemployment (roughly $42–$500 in total) are assumed to sit inside the compliance figure.</li>
       <li><strong>Federal income tax:</strong> 2026 brackets from IRS Rev. Proc. 2025-32 §4.01 on taxable income after the standard deduction of $16,100 (single) / $32,200 (joint). The S-Corp shareholder reports salary plus the K-1 distribution; the LLC owner reports profit less half of SE tax.</li>
-      <li><strong>QBI deduction (§199A):</strong> 20% of qualified business income, capped at 20% of taxable income before the deduction. The 2026 threshold is $201,750 (single) / $403,500 (joint) and the phase-in range runs to $276,750 / $553,500; above the range a non-service business is limited to 50% of W-2 wages, and an SSTB gets nothing. Salary is not QBI — but salary does create W-2 wage capacity, which is why a sole proprietorship with no employees loses the deduction entirely above $276,750 of taxable income. For 2026 a taxpayer needs at least $1,000 of QBI to claim the deduction, and the deduction is then at least $400, capped at 20% of taxable income (§199A(i) as amended by P.L. 119-21 §70105).</li>
+      <li><strong>QBI deduction (§199A):</strong> 20% of qualified business income, capped at 20% of taxable income before the deduction. The 2026 threshold is $201,750 (single) / $403,500 (joint) and the phase-in range runs to $276,750 / $553,500; above the range a non-service business is limited to 50% of W-2 wages, and an SSTB gets nothing. Salary is not QBI — but salary does create W-2 wage capacity, which is why a sole proprietorship with no employees loses the deduction entirely above $276,750 of taxable income. For 2026 a taxpayer with at least $1,000 of QBI from a business they materially participate in gets a deduction of at least $400 (this model caps that minimum at 20% of taxable income); below $1,000 of QBI the ordinary 20% rule applies with no minimum (§199A(i), added by P.L. 119-21 §70105).</li>
       <li><strong>State income tax:</strong> your flat rate applied to taxable business income after the standard deduction, with no state QBI conformity, credits or entity-level S-Corp taxes. Add a state franchise tax — California’s $800 minimum, for example — to the compliance cost.</li>
       <li><strong>Not included:</strong> retirement contributions (a lower salary also lowers the Solo 401(k) employer contribution), self-employed health insurance, other household income, credits, local taxes, payroll tax on any employees, and the §199A wage/UBIA alternative for qualified property. Estimates only.</li>
     </ul>
@@ -603,7 +603,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   <h2 id="trapsTitle">Two traps: the token salary and the QBI haircut</h2>
   <h3>1 &middot; A token salary is an audit trigger</h3>
   <p>Profit $120,000, salary set at $20,000: the $100,000 distribution saves about <strong>$16,955</strong> of SE tax
-  against <strong>$3,672</strong> of payroll tax (15.3% on the salary). But the IRS requires reasonable compensation for
+  against <strong>$3,060</strong> of payroll tax (15.3% on the salary). But the IRS requires reasonable compensation for
   the work actually done. Reclassify $40,000 of distributions as wages and 15.3% &times; $40,000 = <strong>$6,120</strong> of
   payroll tax comes back, plus penalties and interest. The 40&ndash;50% benchmark is a starting point, not an IRS safe harbor.</p>
   <h3>2 &middot; Every salary dollar also shrinks the 20% QBI deduction</h3>
@@ -660,7 +660,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     </details>
     <details>
       <summary>What changed for 2026 that affects this comparison?</summary>
-      <p>The Social Security wage base rose to $184,500 for 2026. Rev. Proc. 2025-32 sets the 2026 brackets and the standard deduction at $16,100 single and $32,200 joint. The §199A deduction was made permanent and its phase-in range widened to $75,000 single and $150,000 joint, so the 2026 thresholds and full phase-out points are $201,750 and $276,750 for single filers and $403,500 and $553,500 for joint filers; a minimum deduction of $400 now applies to taxpayers with at least $1,000 of qualified business income, and taxpayers below $1,000 of QBI get no §199A deduction at all. The 2026 deductions for tips, overtime pay, car-loan interest and seniors are personal deductions and do not change business profit, so they sit outside this comparison.</p>
+      <p>The Social Security wage base rose to $184,500 for 2026. Rev. Proc. 2025-32 sets the 2026 brackets and the standard deduction at $16,100 single and $32,200 joint. The §199A deduction was made permanent and its phase-in range widened to $75,000 single and $150,000 joint, so the 2026 thresholds and full phase-out points are $201,750 and $276,750 for single filers and $403,500 and $553,500 for joint filers; a minimum deduction of $400 now applies to taxpayers with at least $1,000 of qualified business income, and below $1,000 of QBI the ordinary 20% rule still applies, just without that minimum. The 2026 deductions for tips, overtime pay, car-loan interest and seniors are personal deductions and do not change business profit, so they sit outside this comparison.</p>
     </details>
   </section>
 
@@ -799,7 +799,6 @@ Break-even profit = the point where saving flips from negative to positive</span
      deduction; w2Wages: W-2 wages of the business; isSSTB: specified service business. */
   function qbiDeduction(qbi, tiBeforeQbi, w2Wages, isSSTB){
     if (qbi <= 0 || tiBeforeQbi <= 0) return 0;
-    if (qbi < QBI_MIN_QBI) return 0;                 /* §199A(i): $1,000 of QBI required for 2026+ */
     var twenty = 0.20 * qbi;
     var thr = QBI_THRESHOLD[filing], end = QBI_RANGE_END[filing];
     var wageCap = 0.50 * w2Wages;                    /* no qualified property in this model */
@@ -810,15 +809,14 @@ Break-even profit = the point where saving flips from negative to positive</span
       ded = isSSTB ? 0 : Math.min(twenty, wageCap);
     } else {
       var frac = (tiBeforeQbi - thr) / (end - thr);
-      if (isSSTB){
-        /* §199A(d)(3): QBI and W-2 wages are both cut by the applicable percentage,
-           so a service business with no wages gets nothing even inside the band. */
-        ded = (1 - frac) * Math.min(twenty, wageCap);
-      } else {
-        /* Form 8995-A Part III: reduced by the applicable percentage of the excess
-           of the tentative deduction over the wage limit. */
-        ded = twenty - Math.max(0, twenty - wageCap) * frac;
-      }
+      /* Form 8995-A Part III: the tentative deduction is reduced by the phase-in percentage
+         of its excess over the wage limit. */
+      ded = twenty - Math.max(0, twenty - wageCap) * frac;
+      /* §199A(d)(3), Schedule A (Form 8995-A): an SSTB first takes only the applicable
+         percentage (1 − frac) of its QBI and W-2 wages, which scales the same result by
+         (1 − frac). A service business with no wages therefore keeps 20% × QBI × (1 − frac)²
+         inside the band; it is not cut to zero until the top of the range. */
+      if (isSSTB) ded *= (1 - frac);
     }
     ded = Math.min(ded, 0.20 * tiBeforeQbi);         /* overall cap */
     /* §199A(i): the deduction allowed for a trade or business is not less than $400.
@@ -918,13 +916,20 @@ Break-even profit = the point where saving flips from negative to positive</span
       autoSalary = $("autoSalary"), sstbBox = $("sstb"),
       stateSel = $("stateSel"), stateRate = $("stateRate");
 
-  STATES.forEach(function(s, i){
-    var o = document.createElement("option");
-    o.value = String(i);
-    o.textContent = s[1] === null ? s[0] : s[0] + " — " + (s[1] === 0 ? "no income tax" : "~" + s[1] + "%");
-    stateSel.appendChild(o);
-  });
-  stateSel.value = "0";
+  /* A downloaded copy is a snapshot of the live DOM: its <select> already holds the options
+     (the chosen one marked selected) and its filing buttons carry aria-pressed. Build the
+     list only when it is empty, and read the filing status back, so the copy computes what
+     it shows. On the live page the list is empty and "Single" is pressed, as before. */
+  if (!stateSel.options.length){
+    STATES.forEach(function(s, i){
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = s[1] === null ? s[0] : s[0] + " — " + (s[1] === 0 ? "no income tax" : "~" + s[1] + "%");
+      stateSel.appendChild(o);
+    });
+    stateSel.value = "0";
+  }
+  if ($("fsMfj").getAttribute("aria-pressed") === "true") setFilingStatus("mfj");
 
   function num(el, fallback){ var v = parseFloat(el.value); return isFinite(v) ? v : fallback; }
 
@@ -1062,8 +1067,11 @@ Break-even profit = the point where saving flips from negative to positive</span
     } else {
       amt.textContent = fmt(-savings) + " / yr more";
       txt.textContent = "At " + fmt(profit) + " of profit, the S-Corp would cost about " + fmt(-savings) +
-        " a year more than staying an LLC once compliance cost and the QBI change are counted. Revisit when profit approaches the break-even of roughly " +
-        beText + " at this salary ratio.";
+        " a year more than staying an LLC once compliance cost and the QBI change are counted. " +
+        (be !== null && profit > be
+          ? "At this salary ratio the saving first turns positive " + (be <= 20000 ? "below $20,000 of profit" : "near " + beText) +
+            ", but it is negative again at your profit level — check the curve below before electing."
+          : "Revisit when profit approaches the break-even of roughly " + beText + " at this salary ratio.");
     }
 
     /* stats */

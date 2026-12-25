@@ -39,8 +39,6 @@ def federal_tax(taxable, status):
 def qbi_deduction(qbi, ti_before_qbi, w2_wages, is_sstb, status):
     if qbi <= 0 or ti_before_qbi <= 0:
         return 0.0
-    if qbi < QBI_MIN_QBI:                      # §199A(i) eligibility floor
-        return 0.0
     twenty = 0.20 * qbi
     thr, end = QBI_THRESHOLD[status], QBI_RANGE_END[status]
     wage_cap = 0.50 * w2_wages                 # no qualified property modelled
@@ -49,13 +47,15 @@ def qbi_deduction(qbi, ti_before_qbi, w2_wages, is_sstb, status):
     elif ti_before_qbi >= end:
         ded = 0.0 if is_sstb else min(twenty, wage_cap)
     else:
+        # Form 8995-A Part III, then §199A(d)(3): an SSTB first takes only the
+        # applicable percentage (1 - frac) of QBI and wages, so the phased-in
+        # result is scaled by (1 - frac).
         frac = (ti_before_qbi - thr) / (end - thr)
+        ded = twenty - max(0.0, twenty - wage_cap) * frac
         if is_sstb:
-            ded = (1 - frac) * min(twenty, wage_cap)
-        else:
-            ded = twenty - max(0.0, twenty - wage_cap) * frac
+            ded *= (1 - frac)
     ded = min(ded, 0.20 * ti_before_qbi)
-    if ded > 0:
+    if ded > 0 and qbi >= QBI_MIN_QBI:          # §199A(i) $400 floor needs $1,000 of QBI
         ded = max(ded, min(QBI_MIN_DED, 0.20 * ti_before_qbi))
     return max(0.0, ded)
 

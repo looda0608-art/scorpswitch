@@ -80,10 +80,10 @@ check("QBI full at threshold", close(js("SCorpSwitch.qbiDeduction(100000,201750,
 check("QBI zero at range end (no wages)", close(js("SCorpSwitch.qbiDeduction(100000,276750,0,false)"), 0.0))
 check("QBI zero past range (no wages)", close(js("SCorpSwitch.qbiDeduction(100000,300000,0,false)"), 0.0))
 check("SSTB zero at range end", close(js("SCorpSwitch.qbiDeduction(100000,276750,0,true)"), 0.0))
-check("SSTB halfway with no wages = 0", close(js("SCorpSwitch.qbiDeduction(100000,239250,0,true)"), 0.0),
+check("SSTB halfway with no wages = 20% x QBI x (1 - frac)^2 = 5,000", close(js("SCorpSwitch.qbiDeduction(100000,239250,0,true)"), 5000.0),
       js("SCorpSwitch.qbiDeduction(100000,239250,0,true)"))
-# 2026 eligibility floor: $1,000 of QBI needed, then at least $400 (capped at 20% of TI)
-check("QBI under $1,000 QBI -> 0", close(js("SCorpSwitch.qbiDeduction(999,2000,0,false)"), 0.0),
+# 2026 eligibility floor: $1,000 of QBI needed for the $400 minimum; below that the ordinary 20% rule still applies
+check("QBI under $1,000 QBI -> ordinary 20% (no $400 floor)", close(js("SCorpSwitch.qbiDeduction(999,2000,0,false)"), 199.8),
       js("SCorpSwitch.qbiDeduction(999,2000,0,false)"))
 check("QBI $400 minimum", close(js("SCorpSwitch.qbiDeduction(1000,2000,0,false)"), 400.0),
       js("SCorpSwitch.qbiDeduction(1000,2000,0,false)"))
